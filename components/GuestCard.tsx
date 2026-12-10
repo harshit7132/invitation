@@ -68,7 +68,7 @@ export function GuestCard({
         className={`guest-card group relative w-full cursor-pointer border-0 bg-transparent p-0 focus:outline-none ${
           size === "speaker"
             ? "max-w-[154px] sm:max-w-[184px] transition-transform duration-200 active:scale-95"
-            : "max-w-[114px] sm:max-w-[132px]"
+            : "max-w-[94px] min-[375px]:max-w-[106px] sm:max-w-[128px]"
         } ${size === "saint" && isActive ? "active z-30" : "z-[2]"}`}
       >
         {/* Uniform 941:1672 spatial portrait stage (single clean image, no overlaid jharokha frame) */}
@@ -120,8 +120,8 @@ export function GuestCard({
       </button>
 
       {size === "saint" && isActive && hasName && (
-        <div className="pointer-events-none absolute top-[calc(100%-6px)] left-1/2 z-50 w-[124%] sm:w-[132%] -translate-x-1/2">
-          <div className="animate-nameplate-in flex w-full flex-col items-center justify-center rounded-lg border border-[#f1d98a]/85 bg-gradient-to-b from-[#4a0e15] to-[#240509] px-2 py-1.5 text-center text-[11px] sm:text-[12px] font-medium leading-snug text-[#f9e8b2] shadow-[0_12px_28px_rgba(0,0,0,0.85),0_0_16px_rgba(241,217,138,0.28)]">
+        <div className="pointer-events-none absolute top-[calc(100%-6px)] left-1/2 z-50 w-[116%] sm:w-[128%] -translate-x-1/2">
+          <div className="animate-nameplate-in flex w-full flex-col items-center justify-center rounded-lg border border-[#f1d98a]/85 bg-gradient-to-b from-[#4a0e15] to-[#240509] px-1.5 py-1 text-center text-[10px] sm:text-[11.5px] font-medium leading-snug text-[#f9e8b2] shadow-[0_12px_28px_rgba(0,0,0,0.85),0_0_16px_rgba(241,217,138,0.28)] sm:px-2 sm:py-1.5">
             {guest.name}
           </div>
         </div>

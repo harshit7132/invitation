@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 export function MusicToggle() {
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const userMutedRef = useRef(false);
+  const pausedByDarshanRef = useRef(false);
 
   const ensureAudio = () => {
     if (!audioRef.current) {
@@ -20,23 +22,36 @@ export function MusicToggle() {
 
   useEffect(() => {
     const startBgMusic = () => {
+      userMutedRef.current = false;
+      pausedByDarshanRef.current = false;
       const audio = ensureAudio();
       audio.play().catch(() => {});
     };
 
-    const stopBgMusic = () => {
+    const stopForDarshan = () => {
       if (audioRef.current && !audioRef.current.paused) {
+        pausedByDarshanRef.current = true;
         audioRef.current.pause();
       }
       setPlaying(false);
     };
 
+    const resumeAfterDarshan = () => {
+      if (pausedByDarshanRef.current && !userMutedRef.current) {
+        pausedByDarshanRef.current = false;
+        const audio = ensureAudio();
+        audio.play().catch(() => {});
+      }
+    };
+
     window.addEventListener("invitation-opened", startBgMusic);
-    window.addEventListener("darshan-audio-start", stopBgMusic);
+    window.addEventListener("darshan-audio-start", stopForDarshan);
+    window.addEventListener("darshan-audio-stop", resumeAfterDarshan);
 
     return () => {
       window.removeEventListener("invitation-opened", startBgMusic);
-      window.removeEventListener("darshan-audio-start", stopBgMusic);
+      window.removeEventListener("darshan-audio-start", stopForDarshan);
+      window.removeEventListener("darshan-audio-stop", resumeAfterDarshan);
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
@@ -47,8 +62,12 @@ export function MusicToggle() {
   const toggle = () => {
     const audio = ensureAudio();
     if (!playing) {
+      userMutedRef.current = false;
+      pausedByDarshanRef.current = false;
       audio.play().catch(() => {});
     } else {
+      userMutedRef.current = true;
+      pausedByDarshanRef.current = false;
       audio.pause();
     }
   };

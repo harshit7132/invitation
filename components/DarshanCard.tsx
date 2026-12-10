@@ -34,6 +34,29 @@ export function DarshanCard({
     };
   }, [cardKey]);
 
+  // Stop Dham audio and resume background bhajan when user scrolls away from #darshan
+  useEffect(() => {
+    if (!playing) return;
+    const section = document.getElementById("darshan");
+    if (!section) return;
+
+    const onScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const outOfView =
+        rect.bottom < 80 || rect.top > window.innerHeight - 80;
+      if (outOfView && audioRef.current && !audioRef.current.paused) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        setPlaying(false);
+        setFlipped(false);
+        window.dispatchEvent(new CustomEvent("darshan-audio-stop"));
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [playing]);
+
   const handleTap = () => {
     const nextFlipped = !flipped;
     setFlipped(nextFlipped);
@@ -57,6 +80,7 @@ export function DarshanCard({
       el.pause();
       el.currentTime = 0;
       setPlaying(false);
+      window.dispatchEvent(new CustomEvent("darshan-audio-stop"));
     }
   };
 
@@ -74,7 +98,10 @@ export function DarshanCard({
           ref={audioRef}
           src={item.audio}
           preload="auto"
-          onEnded={() => setPlaying(false)}
+          onEnded={() => {
+            setPlaying(false);
+            window.dispatchEvent(new CustomEvent("darshan-audio-stop"));
+          }}
           onPause={() => setPlaying(false)}
           onPlay={() => setPlaying(true)}
         />

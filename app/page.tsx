@@ -514,7 +514,7 @@ export default function InvitationPage() {
                 );
                 return (
                   <>
-                    <div className="mx-auto grid w-full max-w-[300px] sm:max-w-[360px] grid-cols-2 items-stretch gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-4">
+                    <div className="mx-auto grid w-full max-w-[260px] min-[375px]:max-w-[290px] sm:max-w-[350px] grid-cols-2 items-stretch gap-x-3 gap-y-2 sm:gap-x-6 sm:gap-y-3.5">
                       {pageGuests.map((guest, idx) => {
                         const key = `guest-${guest.id}`;
                         const isLastOdd =
@@ -777,7 +777,10 @@ export default function InvitationPage() {
 
               {/* Closing Gratitude Note */}
               <div className="mt-5 border-t border-[#c9a24a]/30 pt-3 text-[11px] text-[#f5ebd4]/80">
-                ॥ आप सभी का हार्दिक स्वागत एवं अभिनंदन है ॥
+                <p>॥ आप सभी का हार्दिक स्वागत एवं अभिनंदन है ॥</p>
+                <p className="mt-2 font-medium text-[#f1d98a]/95">
+                  भक्ति व प्रेम सहित निर्मित: हैणसा एवं हर्षित व्यास
+                </p>
               </div>
             </div>
             </RevealOnScroll>
