@@ -146,7 +146,7 @@ export function PullToReveal({
               </div>
 
               <p className="text-[11.5px] font-medium leading-relaxed text-[#3a1216]/90">
-                प्रातः 9:30 से रात्रि भजन संध्या तक
+                प्रातः 9:30 बजे से
                 <br />
                 गांधी मैदान, सरदारपुरा, जोधपुर (राज.)
               </p>

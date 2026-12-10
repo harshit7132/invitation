@@ -11,7 +11,7 @@ export interface Guest {
 export const PARENTS: Guest[] = [
   {
     id: 1,
-    name: "महंत श्री राजेन्द्र दास जी महाराज",
+    name: "अग्र मलूक पीठाधीश्वर श्री राजेंद्रदास द्वाराचार्य जी महाराज",
     title: "",
     image: "/guests/guest-09.webp",
     width: 941,
@@ -19,7 +19,7 @@ export const PARENTS: Guest[] = [
   },
   {
     id: 2,
-    name: "जगद्गुरु रामानन्दाचार्य स्वामी नरेन्द्राचार्यजी महाराज",
+    name: "किशोर दास जी महाराज वृंदावन",
     title: "",
     image: "/guests/guest-10.webp",
     width: 1024,
@@ -30,17 +30,17 @@ export const PARENTS: Guest[] = [
 export const SPEAKERS: Guest[] = [
   {
     id: 1,
-    name: "श्रद्धेय श्री हित अम्बरीषजी",
-    title: "श्री भक्तचरित्र रस वर्षण · प्रतिदिन दोपहर 2 से 5 बजे तक",
-    image: "/guests/speaker-02.webp",
+    name: "गोवत्स प.पू. श्री राधाकृष्ण जी महाराज",
+    title: "तीर्थ धाम वार्ता · प्रतिदिन प्रातः 9:30 से 11:30 तक",
+    image: "/guests/speaker-01.webp",
     width: 941,
     height: 1672,
   },
   {
     id: 2,
-    name: "गोवत्स प.पू. श्री राधाकृष्ण जी महाराज",
-    title: "तीर्थ धाम वार्ता · प्रतिदिन प्रातः 9:30 से 11:30 तक",
-    image: "/guests/speaker-01.webp",
+    name: "श्रद्धेय श्री हित अम्बरीषजी",
+    title: "श्री भक्तचरित्र रस वर्षण · प्रतिदिन दोपहर 2 से 5 बजे तक",
+    image: "/guests/speaker-02.webp",
     width: 941,
     height: 1672,
   },
