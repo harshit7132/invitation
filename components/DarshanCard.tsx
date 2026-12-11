@@ -65,6 +65,7 @@ export function DarshanCard({
     if (!el || !item.audio) return;
 
     if (nextFlipped) {
+      window.dispatchEvent(new CustomEvent("darshan-card-tapped"));
       window.dispatchEvent(
         new CustomEvent("darshan-audio-start", { detail: cardKey })
       );

@@ -8,6 +8,8 @@ interface CoverflowCarouselProps<T> {
   heightClass?: string;
   hintText?: string;
   renderCard: (item: T, index: number, isActive: boolean) => React.ReactNode;
+  coachStep?: 0 | 1 | 2;
+  onCoachNext?: () => void;
 }
 
 function getCardStyle(offsetFloat: number) {
@@ -31,6 +33,8 @@ export function CoverflowCarousel<T>({
   heightClass = "h-[300px]",
   hintText = "स्वाइप करके देखें",
   renderCard,
+  coachStep = 0,
+  onCoachNext,
 }: CoverflowCarouselProps<T>) {
   const [activeIndex, setActiveIndex] = useState(
     Math.min(initialIndex, Math.max(0, items.length - 1))
@@ -178,21 +182,55 @@ export function CoverflowCarousel<T>({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={next}
-            disabled={activeIndex === items.length - 1}
-            aria-label="अगला कार्ड"
-            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#c9a24a]/50 bg-[#2a070c]/80 text-xs text-[#f1d98a] transition hover:bg-[#c9a24a]/20 disabled:cursor-not-allowed disabled:opacity-30"
-          >
-            ›
-          </button>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                next();
+                if (coachStep === 2) onCoachNext?.();
+              }}
+              disabled={activeIndex === items.length - 1}
+              aria-label="अगला कार्ड"
+              className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border text-xs transition disabled:cursor-not-allowed disabled:opacity-30 ${
+                coachStep === 2
+                  ? "relative z-40 scale-125 border-[#f9e8b2] bg-[#4d0f16] text-[#f9e8b2] ring-2 ring-[#f1d98a] shadow-[0_0_22px_rgba(241,217,138,0.95)]"
+                  : "border-[#c9a24a]/50 bg-[#2a070c]/80 text-[#f1d98a] hover:bg-[#c9a24a]/20"
+              }`}
+            >
+              ›
+            </button>
+
+            {coachStep === 2 && (
+              <div className="pointer-events-none absolute top-[calc(100%+6px)] right-[-12px] z-50 flex flex-col items-end">
+                <span className="mr-3 text-2xl animate-bounce drop-shadow-[0_4px_10px_rgba(0,0,0,0.9)]" aria-hidden="true">
+                  👆
+                </span>
+                <div className="mt-0.5 whitespace-nowrap rounded-xl border border-[#f9e8b2] bg-[#2a070c]/95 px-3 py-1.5 text-[11px] font-medium text-[#f9e8b2] shadow-[0_8px_24px_rgba(0,0,0,0.85),0_0_16px_rgba(241,217,138,0.45)]">
+                  अगले तीर्थ के लिए तीर (›) पर स्पर्श करें
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         <p className="text-[11px] text-[#f1d98a]/80">
           ‹› {hintText}
         </p>
       </div>
+
+      {/* Step 1 One-Time Coachmark Highlight Over Active Card */}
+      {coachStep === 1 && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex h-[270px] items-center justify-center">
+          <div className="relative flex h-[270px] w-[265px] flex-col items-center justify-center rounded-[80px_80px_12px_12px] border-2 border-[#f9e8b2] shadow-[0_0_0_9999px_rgba(0,0,0,0.42),0_0_28px_rgba(241,217,138,0.88)]">
+            <span className="text-3xl animate-bounce drop-shadow-[0_4px_10px_rgba(0,0,0,0.9)]" aria-hidden="true">
+              👆
+            </span>
+            <span className="mt-2 rounded-full border border-[#f9e8b2] bg-[#2a070c]/95 px-3 py-1 text-[11px] font-medium text-[#f9e8b2] shadow-[0_6px_18px_rgba(0,0,0,0.85)]">
+              कार्ड पर स्पर्श करें — भाव पढ़ें व भजन सुनें 🎵
+            </span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -125,6 +125,7 @@ function OrnamentDivider() {
 export default function InvitationPage() {
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [saintPage, setSaintPage] = useState(0);
+  const [darshanCoachStep, setDarshanCoachStep] = useState<0 | 1 | 2>(0);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const [heroRevealed, setHeroRevealed] = useState(false);
   const [showAllDarshanGrid, setShowAllDarshanGrid] = useState(false);
@@ -216,6 +217,50 @@ export default function InvitationPage() {
       window.clearInterval(checkTimer);
     };
   }, []);
+
+  // One-time guided coachmark on #darshan (first visit only on that device)
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("darshan-coachmark-done")) return;
+    } catch {
+      return;
+    }
+
+    const section = document.getElementById("darshan");
+    if (!section) return;
+
+    let started = false;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !started) {
+          started = true;
+          setDarshanCoachStep(1);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.55 }
+    );
+    obs.observe(section);
+
+    const onCardTapped = () => {
+      setDarshanCoachStep((prev) => (prev === 1 ? 2 : prev));
+    };
+    window.addEventListener("darshan-card-tapped", onCardTapped);
+
+    return () => {
+      obs.disconnect();
+      window.removeEventListener("darshan-card-tapped", onCardTapped);
+    };
+  }, []);
+
+  const finishDarshanCoachmark = () => {
+    setDarshanCoachStep(0);
+    try {
+      window.localStorage.setItem("darshan-coachmark-done", "1");
+    } catch {
+      // ignore
+    }
+  };
 
   const toggleCard = (key: string) => {
     setActiveKey((prev) => (prev === key ? null : key));
@@ -621,6 +666,8 @@ export default function InvitationPage() {
                   items={DHAMS}
                   heightClass="h-[285px]"
                   hintText="दर्शन स्वाइप करें · भाव पढ़ने को छूकर पलटें"
+                  coachStep={darshanCoachStep}
+                  onCoachNext={finishDarshanCoachmark}
                   renderCard={(item, _idx, isActive) => (
                     <div className={isActive ? "" : "pointer-events-none"}>
                       <DarshanCard item={item} />
