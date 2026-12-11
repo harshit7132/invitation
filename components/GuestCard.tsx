@@ -112,7 +112,7 @@ export function GuestCard({
                         ? "object-bottom scale-[0.94] origin-bottom"
                         : "object-bottom"
                 }`}
-                priority={size === "speaker"}
+                priority
               />
             </div>
           )}

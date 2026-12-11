@@ -541,7 +541,7 @@ export default function InvitationPage() {
               <h2 className="mt-1 text-2xl sm:text-3xl text-[#f1d98a] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                 पावन सान्निध्य
               </h2>
-              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#f5ebd4]/90">
+              <p className="mx-auto mt-1 max-w-[90vw] sm:max-w-lg px-2 text-xs sm:text-sm leading-relaxed text-[#f5ebd4]/90">
                 प्रतिदिन तीर्थ धाम से पधारने वाले संतों, आचार्यों का पूजन सत्कार व मंगलमय आशीर्वचन
               </p>
               <p className="mt-1.5 inline-block rounded-full border border-[#f1d98a]/40 bg-[#2a070c]/75 px-3 py-1 text-[10.5px] text-[#f1d98a]/95">
@@ -553,37 +553,49 @@ export default function InvitationPage() {
               {(() => {
                 const pageSize = 4;
                 const totalPages = Math.ceil(GUESTS.length / pageSize);
-                const pageGuests = GUESTS.slice(
-                  saintPage * pageSize,
-                  saintPage * pageSize + pageSize
-                );
                 return (
                   <>
-                    <div className="mx-auto grid w-full max-w-[260px] min-[375px]:max-w-[290px] sm:max-w-[350px] grid-cols-2 items-stretch gap-x-3 gap-y-2 sm:gap-x-6 sm:gap-y-3.5">
-                      {pageGuests.map((guest, idx) => {
-                        const key = `guest-${guest.id}`;
-                        const isLastOdd =
-                          pageGuests.length % 2 === 1 &&
-                          idx === pageGuests.length - 1;
-                        return (
-                          <div
-                            key={key}
-                            className={
-                              isLastOdd
-                                ? "col-span-2 mx-auto w-1/2"
-                                : "w-full"
-                            }
-                          >
-                            <GuestCard
-                              guest={guest}
-                              size="saint"
-                              isActive={activeKey === key}
-                              onToggle={() => toggleCard(key)}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
+                    {Array.from({ length: totalPages }).map((_, pIdx) => {
+                      const pageGuests = GUESTS.slice(
+                        pIdx * pageSize,
+                        pIdx * pageSize + pageSize
+                      );
+                      return (
+                        <div
+                          key={pIdx}
+                          className={
+                            saintPage === pIdx
+                              ? "mx-auto grid w-full max-w-[260px] min-[375px]:max-w-[290px] sm:max-w-[350px] grid-cols-2 items-stretch gap-x-3 gap-y-2 sm:gap-x-6 sm:gap-y-3.5"
+                              : "sr-only pointer-events-none"
+                          }
+                          aria-hidden={saintPage !== pIdx}
+                        >
+                          {pageGuests.map((guest, idx) => {
+                            const key = `guest-${guest.id}`;
+                            const isLastOdd =
+                              pageGuests.length % 2 === 1 &&
+                              idx === pageGuests.length - 1;
+                            return (
+                              <div
+                                key={key}
+                                className={
+                                  isLastOdd
+                                    ? "col-span-2 mx-auto w-1/2"
+                                    : "w-full"
+                                }
+                              >
+                                <GuestCard
+                                  guest={guest}
+                                  size="saint"
+                                  isActive={activeKey === key}
+                                  onToggle={() => toggleCard(key)}
+                                />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      );
+                    })}
 
                     <div className="mt-4 flex items-center justify-center gap-3">
                       <button
